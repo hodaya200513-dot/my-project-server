@@ -2,7 +2,7 @@ package com.college.utils;
 
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +18,7 @@ public class DbUtils {
             String host = "localhost";
             String username = "root";
             String password = "1234";
-            String schema = "project_2025";
+            String schema = "project_db";
             int port = 3306;
             String url = "jdbc:mysql://"
                     + host + ":" + port + "/"
