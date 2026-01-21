@@ -41,5 +41,4 @@ public class PostLike {
     public void setUsername(String username) {
         this.username = username;
     }
-    // Constructors, Getters and Setters
 }

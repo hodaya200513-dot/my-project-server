@@ -12,7 +12,7 @@ public class FollowRelationship {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String followerUsername; // מי שמבצע את העקיבה
+    private String followerUsername;
     private String followedUsername;
     //
 

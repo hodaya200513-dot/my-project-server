@@ -10,9 +10,9 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String username; // מי כתב את הפוסט
+    private String username;
 
-    @Column(length = 500) // הגבלה בבסיס הנתונים ל-500 תווים
+    @Column(length = 500)
     private String content;
 
     private LocalDateTime createdAt;

@@ -10,9 +10,7 @@ import java.util.List;
 public interface FollowRepository extends JpaRepository<FollowRelationship, Integer> {
     void deleteByFollowerUsernameAndFollowedUsername(String follower, String followed);
     boolean existsByFollowerUsernameAndFollowedUsername(String follower, String followed);
-    // רשימת האנשים שאני עוקבת אחריהם (אני ה-Follower)
     List<FollowRelationship> findAllByFollowerUsername(String followerUsername);
 
-    // רשימת האנשים שעוקבים אחריי (אני ה-Followed)
     List<FollowRelationship> findAllByFollowedUsername(String followedUsername);
 }

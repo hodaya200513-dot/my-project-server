@@ -21,7 +21,6 @@ public class BasicUser {
         this.profilePicUrl=profilePicUrl;
     }
 
-    // --- אל תשכחי להוסיף Getters ו-Setters גם ל-id ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

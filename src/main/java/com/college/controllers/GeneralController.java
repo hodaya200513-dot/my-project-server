@@ -38,32 +38,26 @@ public class GeneralController {
 
     @PostMapping("/register")
     public boolean register(@RequestBody BasicUser newUser) {
-        // 1. בדיקה אם המשתמש כבר קיים
         if (userRepository.existsByUsername(newUser.getUsername())) {
-            return false; // מחזיר 'שקר' כי השם תפוס
+            return false;
         }
 
-        // 2. אם לא קיים - שומרים כרגיל
         userRepository.save(newUser);
-        return true; // מחזיר 'אמת' כי ההרשמה הצליחה
+        return true;
     }
 
 
     @PostMapping("/login")
     public BasicUser login(@RequestBody BasicUser user) {
-        // אנחנו מחפשים את המשתמש ומחזירים את כל הפרטים שלו
         return userRepository.findByUsernameAndPassword(user.getUsername(), user.getPassword());
     }
 
     @GetMapping("/get-user-details")
     public BasicUser getUserDetails(@RequestParam String username) {
-        // השליפה האמיתית מהדאטה-בייס
         return userRepository.findByUsername(username);
     }
-    // שינינו ל-PostMapping וביטלנו את ה-RequestParam בכתובת
     @PostMapping("/update-profile-pic")
     public boolean updateProfilePic(@RequestBody BasicUser userUpdate) {
-        // ה-userUpdate יכיל את ה-username ואת ה-profilePicUrl החדש
         BasicUser existingUser = userRepository.findByUsername(userUpdate.getUsername());
 
         if (existingUser != null) {
@@ -112,7 +106,6 @@ public class GeneralController {
 
     @PostMapping("/add-post")
     public boolean addPost(@RequestBody Post post) {
-        // בדיקת תקינות: לפחות תו אחד ומקסימום 500
         if (post.getContent() != null &&
                 !post.getContent().trim().isEmpty() &&
                 post.getContent().length() <= 500) {
@@ -130,11 +123,9 @@ public class GeneralController {
 
     @GetMapping("/get-following-feed")
     public List<Post> getFollowingFeed(@RequestParam String username) {
-        // 1. שולפים את 20 הפוסטים האחרונים של האנשים שאני עוקבת אחריהם
         Pageable topTwenty = PageRequest.of(0, 20);
         List<Post> posts = postRepository.findFollowingPosts(username, topTwenty);
 
-        // 2. הופכים אותם לאקראיים (ערבוב הרשימה)
         Collections.shuffle(posts);
 
         return posts;
@@ -159,7 +150,6 @@ public class GeneralController {
 
     @GetMapping("/get-user-posts")
     public List<Post> getUserPosts(@RequestParam("username") String username) {
-        // הפונקציה הזו קוראת ל-Repository כדי להביא רק את הפוסטים של המשתמש
         return postRepository.findByUsername(username);
     }
 
@@ -184,7 +174,6 @@ public class GeneralController {
     }
     @GetMapping("/has-liked")
     public boolean hasLiked(@RequestParam Integer postId, @RequestParam String username) {
-        // משתמש ב-Repository שכבר בנינו כדי לבדוק קיום בבסיס הנתונים
         return postLikeRepository.existsByPostIdAndUsername(postId, username);
     }
 
