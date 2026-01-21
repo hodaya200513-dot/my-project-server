@@ -2,6 +2,7 @@ package com.college.repositories;
 
 import com.college.entities.BasicUser;
 import org.apache.catalina.User;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,6 +16,8 @@ public interface UserRepository extends JpaRepository<BasicUser, Integer> {
 
     boolean existsByUsernameAndPassword(String username, String password);
     BasicUser findByUsername(String username);
+
+    BasicUser findByUsernameAndPassword(String username, String password);
 
 
 }

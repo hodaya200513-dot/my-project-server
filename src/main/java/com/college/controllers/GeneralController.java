@@ -50,8 +50,9 @@ public class GeneralController {
 
 
     @PostMapping("/login")
-    public boolean login(@RequestBody BasicUser user) {
-        return userRepository.existsByUsernameAndPassword(user.getUsername(), user.getPassword());
+    public BasicUser login(@RequestBody BasicUser user) {
+        // אנחנו מחפשים את המשתמש ומחזירים את כל הפרטים שלו
+        return userRepository.findByUsernameAndPassword(user.getUsername(), user.getPassword());
     }
 
     @GetMapping("/get-user-details")
